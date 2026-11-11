@@ -153,6 +153,24 @@ ENGINES: dict[str, dict] = {
             P("speed", "속도", "float", 1.0, "", min=0.5, max=2, step=0.05),
         ],
     },
+    "zonos3": {
+        "kind": "tts", "label": "ZONOS3-Mini (PyTorch 참조 구현)", "env": "zonos3", "adapter": "tts_zonos3",
+        "languages": ["ko", "ja", "en", "zh", "de", "fr", "es", "it", "pt"],
+        "batch": False, "deterministic": False,
+        "use": "작은 MoE(활성 1억) 44.1 kHz 복제. 참고 전사문 없이 소리만으로 복제한다.",
+        "caveat": "Windows 에서는 공식 CUDA 서버(리눅스 전용) 대신 참조 구현(f32)으로 돈다. 원시 참조 모드는 말이 느리다(Qwen 대비 +35%). "
+                  "환경 설치에 Rust(cargo)가 필요하다(텍스트 정규화기 빌드).",
+        "params": [
+            P("speaker_mode", "화자 방식", "select", "reference", "참고 클립을 코덱 접두로 넣기(reference) 또는 화자 임베딩 한 줄(embedding)", "basic",
+              options=[["reference", "참고 클립 그대로(기본)"], ["embedding", "화자 임베딩(개발사 평가 방식)"]]),
+            P("temperature", "temperature", "float", 0.75, "모델 기본값(generation.json)", min=0.05, max=2, step=0.05),
+            P("topk", "top_k", "int", 80, "", min=1, max=4096),
+            P("top_p", "top_p", "float", 0.69, "", min=0.05, max=1, step=0.01),
+            P("min_p", "min_p", "float", 0.0, "", min=0, max=1, step=0.01),
+            P("speaker_cfg_scale", "화자 CFG", "float", 1.0, "1 = 끔. 1 보다 크면 참고 목소리 쪽으로 더 민다(계산 2배)", min=1, max=5, step=0.1),
+            P("decoder", "디코더", "select", "", "", options=[["", "기본(keep2_plain, 가지친 헤드)"], ["full_mr", "full_mr(원본 헤드, 디코드 약 3배 느림)"]]),
+        ],
+    },
     # ───────────────────────── ASR ─────────────────────────
     "fwhisper": {
         "kind": "asr", "label": "faster-whisper (CTranslate2)", "env": "fwhisper", "adapter": "asr_fwhisper",
@@ -270,6 +288,13 @@ MODELS: dict[str, dict] = {
                       "license": "CC BY-NC 4.0", "commercial": False, "requires": ["vocos-mel-24khz"], "sub": "XVoice_Base_Stage1",
                       "allow": ["XVoice_Base_Stage1/*", "*.md"], "need": ["XVoice_Base_Stage1/model_600000.safetensors", "XVoice_Base_Stage1/vocab.txt"],
                       "measured": "받아쓰기 0.897 · RTF 0.56 · 2.0 GB · 첫머리 저음 3/10"},
+    "zonos3-mini": {"engine": "zonos3", "repo": "Zyphra/ZONOS3-Mini", "label": "ZONOS3-Mini 0.8B (활성 0.1B, MoE)", "size_gb": 14.1, "vram_gb": 8.9,
+                    "license": APACHE, "commercial": True,
+                    # PyTorch 경로가 쓰는 것만 — gguf/·web/ 는 C++·브라우저 런타임용
+                    "allow": ["lm/*", "autoencoder/*", "speaker_encoders/*", "registries/*", "README.md"],
+                    "need": ["lm/zonos3_mini/model.pth", "lm/zonos3_mini/params.json", "autoencoder/generator.pt",
+                             "speaker_encoders/ownmect_s2/ckpt_0037.pth"],
+                    "measured": "받아쓰기 0.972(참고 클립) · 0.907(임베딩, 구절 반복 1) · RTF 0.69~1.05 / 0.56~0.70 · 8.9 / 4.2 GB(f32)"},
     "vocos-mel-24khz": {"engine": "xvoice", "aux": True, "repo": "charactr/vocos-mel-24khz", "label": "Vocos mel 24 kHz(보코더)", "size_gb": 0.05,
                         "license": "MIT", "commercial": True, "need": ["config.yaml"]},
     # ASR

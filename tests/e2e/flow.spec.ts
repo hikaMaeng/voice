@@ -38,7 +38,7 @@ test.afterAll(async ({ request }) => {
 test("모델 관리: 카탈로그·라이선스 배지·상태", async ({ page }) => {
   await page.goto("/#/models");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  for (const e of ["qwen", "moss", "higgs", "omni", "chat", "cosy", "fish", "drama", "xvoice", "fwhisper", "hfwhisper", "qwen3asr", "sensevoice"]) {
+  for (const e of ["qwen", "moss", "higgs", "omni", "chat", "cosy", "fish", "drama", "xvoice", "zonos3", "fwhisper", "hfwhisper", "qwen3asr", "sensevoice"]) {
     await expect(page.locator(`[data-testid="engine-section"][data-engine="${e}"]`)).toBeVisible();
   }
   const qwen = page.locator('[data-testid="model-row"][data-model-id="qwen3-tts-1.7b-base"]');

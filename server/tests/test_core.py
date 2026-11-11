@@ -24,8 +24,8 @@ from voice_server.textnorm import read_numbers  # noqa: E402
 def test_catalog_complete():
     tts = [k for k, e in ENGINES.items() if e["kind"] == "tts" and not e.get("test")]
     asr = [k for k, e in ENGINES.items() if e["kind"] == "asr" and not e.get("test")]
-    assert set(tts) == {"qwen", "moss", "higgs", "omni", "chat", "cosy", "fish", "drama", "xvoice"}   # 10번째는 moss 8B 모델
-    assert len([m for m in MODELS.values() if m["kind"] == "tts"]) >= 10
+    assert set(tts) == {"qwen", "moss", "higgs", "omni", "chat", "cosy", "fish", "drama", "xvoice", "zonos3"}   # 모델은 moss 8B 까지 12개
+    assert len([m for m in MODELS.values() if m["kind"] == "tts"]) >= 12
     assert len(asr) >= 5
     for m in MODELS.values():
         assert "license" in m and "commercial" in m

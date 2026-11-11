@@ -1,6 +1,7 @@
 # 설치 · 실행
 
 필요: Node 20+, uv, Git. (Windows 에서 X-Voice 의 eSpeak 은 MSI 를 **풀기만** 한다 — 시스템 설치 없음.)
+ZONOS3-Mini 엔진 환경을 설치하려면 Rust 툴체인(cargo)도 있어야 한다 — 텍스트 정규화기를 그 자리에서 빌드한다.
 
 | 명령 | 하는 일 |
 |---|---|

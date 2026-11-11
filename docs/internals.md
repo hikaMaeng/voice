@@ -2,7 +2,7 @@
 
 ## 엔진 · 모델 카탈로그 (정본: `server/voice_server/catalog.py`)
 
-TTS 10종(실측: 원격 RTX 4080 16 GB, 일본어 참고 11.5 s → 한국어 10문단, 조건당 1~2회, Whisper medium 받아쓰기 일치율. 출처 WanAvatar `docs/tts-model-comparison.md`):
+TTS 10종 12모델(실측: 원격 RTX 4080 16 GB, 일본어 참고 11.5 s → 한국어 10문단, 조건당 1~2회, Whisper medium 받아쓰기 일치율. 출처 WanAvatar `docs/tts-model-comparison.md`):
 
 | 엔진 · 모델 | 환경 | 상업 | 받아쓰기 | VRAM | 비고 |
 |---|---|---|---|---|---|
@@ -16,6 +16,7 @@ TTS 10종(실측: 원격 RTX 4080 16 GB, 일본어 참고 11.5 s → 한국어 1
 | fish · Fish S2-Pro 4B | fish | ✕ | 0.949~0.952 | 19.7 GB | 16 GB 카드 넘침 |
 | drama · Fish Drama 3 Q4_K GGUF | drama(speech.cpp 0.10.0 Vulkan) | △ | 0.955 | 16 GB+CPU | Vulkan 번호 ≠ CUDA 번호. 카드 이름으로 맞추고, 같은 이름(4080x2)이면 남은 메모리로 가리며 못 가리면 경고 — 옵션 「Vulkan 장치 번호」로 고정 |
 | xvoice · X-Voice Stage1 0.4B | xvoice(transformers 4.48.3, eSpeak) | ✕ NC | 0.897 | 2.0 GB | 첫머리 저음 3/10 |
+| zonos3 · ZONOS3-Mini 0.8B(활성 0.1B MoE, 44.1 kHz) | zonos3(torch 2.9.1 · 공식 PyTorch 참조 구현, Rust 빌드) | ○ Apache | 0.972¹ | 8.9 GB(f32) | 2026-11-11 추가. 참고 전사문 불필요. 아래 「ZONOS3-Mini」 |
 
 ASR 5종 9모델: faster-whisper(large-v3 **기본**·large-v3-turbo·medium) · Whisper transformers(large-v3·large-v3-turbo) ·
 Qwen3-ASR(1.7B·0.6B + ForcedAligner 0.6B) · SenseVoice Small(+FSMN VAD) · NVIDIA Nemotron 3.5 ASR Streaming 0.6B.
@@ -31,6 +32,21 @@ Qwen3-ASR(1.7B·0.6B + ForcedAligner 0.6B) · SenseVoice Small(+FSMN VAD) · NVI
 넣지 않은 것: **Nemotron 3.5 Transcribe 30B-A4B**(2026-10-28, 67.5 GB BF16) — 공식 런타임이 vLLM(Linux)·H100 80 GB 대상이고
 Windows 네이티브는 GGML 로 RTX 5090·PRO 6000 만 지원한다고 카드가 적는다. 3090·4080 에서는 돌릴 수 없다(FP8·NVFP4 판도 30B 급).
 Step-Audio 는 한국어 발음이 무너져 넣지 않는다(WanAvatar 결정).
+
+### ZONOS3-Mini (2026-11-11 추가)
+
+¹ 위 표의 다른 줄과 조건이 다르다: 본인 나레이션 참고 11.55 s → 한국어 기술 대본 5문단, 시드 7, faster-whisper large-v3 받아쓰기
+(같은 조건의 Qwen3-TTS 1.7B 0.993). 임베딩 모드는 0.907 이고 4문단에서 한 구절을 두 번 읽었다. 근거: `F:\desktop\youtube\shorts\tts-pipeline-parallel\README.md`.
+
+- **런타임**: 공식 CUDA 서버(Mini-SGLang)는 리눅스 전용이라 `zonos3.reference`(평이한 PyTorch, 수치 기준 구현)를 f32 로 쓴다. GGUF(C++/ggml, 양자화)는 넣지 않았다.
+- **Windows 우회**(어댑터 `tts_zonos3.py` 머리말): `fcntl` 빈 대체 · `hf://Zyphra/ZONOS3-Mini/…` 를 모델 폴더로 돌림(정규화한 경로여야 코덱 로더의 경로 대조를 지난다) ·
+  참고 음성을 ffmpeg 대신 모노 PCM16 WAV 바이트로 넘김.
+- **출력 크기 함정**: `synthesize().pcm` 은 int16 크기의 float 다. 어댑터가 32768 로 나눠 -1~1 로 돌려준다 — ±1 로 자르면 값 3종류짜리 사각파가 된다(시험 첫 판의 실제 사고).
+- **시드**: 작업자가 문단마다 건 `torch.manual_seed` 값을 `torch.initial_seed()` 로 읽어 요청 `seed` 로 넘긴다(넘기지 않으면 엔진이 무작위로 뽑는다).
+- **환경**: `pyicu-wheels<2.15` 는 Windows 휠이 없어 고정 목록이 2.15.2 다(중·일 단어 분리용, TTS 경로가 아님). 텍스트 정규화기 `zyphra-textnorm` 은 Rust 확장이라
+  설치하는 기계에 **cargo** 가 있어야 한다. 소스(서브모듈 포함)는 `engines/vendor/zonos3/ZONOS3-Mini` 에 커밋 고정으로 받는다.
+- **모델 폴더**: `lm/`·`autoencoder/`·`speaker_encoders/`·`registries/` 만 받는다(14.1 GB — `full_mr` 디코더 헤드 3.7 GB 포함). `gguf/`·`web/` 은 받지 않는다.
+- **디코더**: 레지스트리 기본은 `keep2_plain`(가지친 헤드). 모델 카드가 기본이라 적은 `full_mr` 는 옵션 「디코더」로 고른다.
 
 ## 엔진 환경 설치 정의 (`engines/envs/<env>/env.json`)
 

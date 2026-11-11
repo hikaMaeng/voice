@@ -18,7 +18,7 @@
 
 | 결정 | 근거 |
 |---|---|
-| 엔진마다 별도 uv 환경 + 작업자 프로세스 | 엔진끼리 transformers·torch 요구가 충돌한다(Qwen 4.57.3 · MOSS 5.0.0 · Higgs 5.22.1 · X-Voice 4.48.3 · Cosy torch 2.3.1). 다른 판에서는 조용히 망가진다(Step-Audio 가 transformers 5.x 에서 EOS 없이 8192 토큰 폭주 → 노드 OOM) |
+| 엔진마다 별도 uv 환경 + 작업자 프로세스 | 엔진끼리 transformers·torch 요구가 충돌한다(Qwen 4.57.3 · MOSS 5.0.0 · Higgs 5.22.1 · X-Voice 4.48.3 · Cosy torch 2.3.1 · ZONOS3 transformers 4.57.3 + Rust 확장). 다른 판에서는 조용히 망가진다(Step-Audio 가 transformers 5.x 에서 EOS 없이 8192 토큰 폭주 → 노드 OOM) |
 | 서버는 오케스트레이션만 | 서버 환경에 torch 가 없다. 서버가 죽지 않고 엔진 하나의 실패가 다른 엔진에 번지지 않는다 |
 | 작업자 상주 | NAS 로딩이 느리다(4.2 GB: 로컬 4~6 s ↔ NAS 119 s). 한 번 실은 모델은 유휴 한도까지 남긴다 |
 | GPU 를 uuid 로 고정 | NVML 번호(PCI 순서)와 CUDA 기본 번호(빠른 카드 먼저)가 다르다. `CUDA_DEVICE_ORDER=PCI_BUS_ID` + `CUDA_VISIBLE_DEVICES=<uuid>` |
