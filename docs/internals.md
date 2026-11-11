@@ -16,7 +16,7 @@ TTS 10종 12모델(실측: 원격 RTX 4080 16 GB, 일본어 참고 11.5 s → �
 | fish · Fish S2-Pro 4B | fish | ✕ | 0.949~0.952 | 19.7 GB | 16 GB 카드 넘침 |
 | drama · Fish Drama 3 Q4_K GGUF | drama(speech.cpp 0.10.0 Vulkan) | △ | 0.955 | 16 GB+CPU | Vulkan 번호 ≠ CUDA 번호. 카드 이름으로 맞추고, 같은 이름(4080x2)이면 남은 메모리로 가리며 못 가리면 경고 — 옵션 「Vulkan 장치 번호」로 고정 |
 | xvoice · X-Voice Stage1 0.4B | xvoice(transformers 4.48.3, eSpeak) | ✕ NC | 0.897 | 2.0 GB | 첫머리 저음 3/10 |
-| zonos3 · ZONOS3-Mini 0.8B(활성 0.1B MoE, 44.1 kHz) | zonos3(torch 2.9.1 · 공식 PyTorch 참조 구현, Rust 빌드) | ○ Apache | 0.972¹ | 8.9 GB(f32) | 2026-11-11 추가. 참고 전사문 불필요. 아래 「ZONOS3-Mini」 |
+| zonos3 · ZONOS3-Mini 0.8B(활성 0.1B MoE, 44.1 kHz) | zonos3(torch 2.9.1 · 공식 PyTorch 참조 구현, Rust 빌드) | ○ Apache | 0.982¹ | 8.9 GB(f32) | 2026-11-11 추가. 참고 전사문 불필요. 아래 「ZONOS3-Mini」 |
 
 ASR 5종 9모델: faster-whisper(large-v3 **기본**·large-v3-turbo·medium) · Whisper transformers(large-v3·large-v3-turbo) ·
 Qwen3-ASR(1.7B·0.6B + ForcedAligner 0.6B) · SenseVoice Small(+FSMN VAD) · NVIDIA Nemotron 3.5 ASR Streaming 0.6B.
@@ -36,7 +36,7 @@ Step-Audio 는 한국어 발음이 무너져 넣지 않는다(WanAvatar 결정).
 ### ZONOS3-Mini (2026-11-11 추가)
 
 ¹ 위 표의 다른 줄과 조건이 다르다: 본인 나레이션 참고 11.55 s → 한국어 기술 대본 5문단, 시드 7, faster-whisper large-v3 받아쓰기
-(같은 조건의 Qwen3-TTS 1.7B 0.993). 임베딩 모드는 0.907 이고 4문단에서 한 구절을 두 번 읽었다. 근거: `F:\desktop\youtube\shorts\tts-pipeline-parallel\README.md`.
+(같은 조건의 Qwen3-TTS 1.7B 0.993). 엔진 정규화를 켠 판은 0.973(「수요일」 결함, 아래). 임베딩 모드는 0.907 이고 4문단에서 한 구절을 두 번 읽었다. 근거: `F:\desktop\youtube\shorts\tts-pipeline-parallel\README.md`.
 
 - **런타임**: 공식 CUDA 서버(Mini-SGLang)는 리눅스 전용이라 `zonos3.reference`(평이한 PyTorch, 수치 기준 구현)를 f32 로 쓴다. GGUF(C++/ggml, 양자화)는 넣지 않았다.
 - **Windows 우회**(어댑터 `tts_zonos3.py` 머리말): `fcntl` 빈 대체 · `hf://Zyphra/ZONOS3-Mini/…` 를 모델 폴더로 돌림(정규화한 경로여야 코덱 로더의 경로 대조를 지난다) ·
@@ -46,6 +46,7 @@ Step-Audio 는 한국어 발음이 무너져 넣지 않는다(WanAvatar 결정).
 - **환경**: `pyicu-wheels<2.15` 는 Windows 휠이 없어 고정 목록이 2.15.2 다(중·일 단어 분리용, TTS 경로가 아님). 텍스트 정규화기 `zyphra-textnorm` 은 Rust 확장이라
   설치하는 기계에 **cargo** 가 있어야 한다. 소스(서브모듈 포함)는 `engines/vendor/zonos3/ZONOS3-Mini` 에 커밋 고정으로 받는다.
 - **모델 폴더**: `lm/`·`autoencoder/`·`speaker_encoders/`·`registries/` 만 받는다(14.1 GB — `full_mr` 디코더 헤드 3.7 GB 포함). `gguf/`·`web/` 은 받지 않는다.
+- **첫 생성 지연**: 작업자가 모델을 실은 뒤 첫 생성은 커널 준비로 약 3분이 더 걸린다(4.9 s 음성에 gen_s 177 s, 시험 스크립트 첫 문단 166 s). 그다음 문단은 RTF 0.6~1.0.
 - **디코더**: 레지스트리 기본은 `keep2_plain`(가지친 헤드). 모델 카드가 기본이라 적은 `full_mr` 는 옵션 「디코더」로 고른다.
 - **엔진 텍스트 정규화 결함(한국어)**: 엔진이 대본을 모델에 넘기기 전 `zyphra-textnorm` 으로 정규화하는데, 한국어에서 「로딩할 수 있는 → 수요일 있는」
   「일 번에서 → 일요일 번에서」「세션 수 곱하기 → 세션 수요일 곱하기」로 바꾼다(`normalize_request_text(t, "ko", …)` 직접 호출로 확인).

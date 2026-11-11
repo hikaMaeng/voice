@@ -159,7 +159,7 @@ ENGINES: dict[str, dict] = {
         "batch": False, "deterministic": False,
         "use": "작은 MoE(활성 1억) 44.1 kHz 복제. 참고 전사문 없이 소리만으로 복제한다.",
         "caveat": "Windows 에서는 공식 CUDA 서버(리눅스 전용) 대신 참조 구현(f32)으로 돈다. 원시 참조 모드는 말이 느리다(Qwen 대비 +35%). "
-                  "환경 설치에 Rust(cargo)가 필요하다(텍스트 정규화기 빌드).",
+                  "모델을 실은 뒤 첫 생성에 커널 준비로 약 3분이 더 걸린다(그다음부터 RTF 0.6~1.0). 환경 설치에 Rust(cargo)가 필요하다(텍스트 정규화기 빌드).",
         "params": [
             P("speaker_mode", "화자 방식", "select", "reference", "참고 클립을 코덱 접두로 넣기(reference) 또는 화자 임베딩 한 줄(embedding)", "basic",
               options=[["reference", "참고 클립 그대로(기본)"], ["embedding", "화자 임베딩(개발사 평가 방식)"]]),
@@ -297,7 +297,7 @@ MODELS: dict[str, dict] = {
                     "allow": ["lm/*", "autoencoder/*", "speaker_encoders/*", "registries/*", "README.md"],
                     "need": ["lm/zonos3_mini/model.pth", "lm/zonos3_mini/params.json", "autoencoder/generator.pt",
                              "speaker_encoders/ownmect_s2/ckpt_0037.pth"],
-                    "measured": "받아쓰기 0.972(참고 클립) · 0.907(임베딩, 구절 반복 1) · RTF 0.69~1.05 / 0.56~0.70 · 8.9 / 4.2 GB(f32)"},
+                    "measured": "받아쓰기 0.982(참고 클립, 한국어 엔진 정규화 끔) · 0.907(임베딩, 구절 반복 1) · RTF 0.69~1.05 / 0.56~0.70 · 8.9 / 4.2 GB(f32)"},
     "vocos-mel-24khz": {"engine": "xvoice", "aux": True, "repo": "charactr/vocos-mel-24khz", "label": "Vocos mel 24 kHz(보코더)", "size_gb": 0.05,
                         "license": "MIT", "commercial": True, "need": ["config.yaml"]},
     # ASR

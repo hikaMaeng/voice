@@ -179,3 +179,31 @@ test("실제 엔진: Qwen3-TTS 1.7B 를 웹에서 생성(@gpu)", async ({ page, 
   if (sys.allowed_gpus) for (const d of g.device) expect(sys.allowed_gpus).toContain(d.uuid);
   console.log("GPU_GEN", JSON.stringify({ id: g.id, device: g.device, timings: g.timings, parts: g.parts.map((p: any) => ({ i: p.i, ...p.checks, attempts: p.attempts })) }));
 });
+
+test("실제 엔진: ZONOS3-Mini 를 웹에서 생성(@gpu)", async ({ page, request }) => {
+  test.skip(!process.env.VOICE_E2E_GPU, "VOICE_E2E_GPU=1 일 때만");
+  const envs = await (await request.get(API("/api/envs"))).json();
+  test.skip(!envs.zonos3?.installed, "zonos3 환경 미설치");
+  const refs = await (await request.get(API("/api/refs"))).json();
+  const ref = refs.find((r: any) => r.language === "ko" && r.consent?.basis === "self") ?? refs.find((r: any) => r.mode === "auto" && r.asr && r.asr.model.id === "fw-large-v3");
+  test.skip(!ref, "한국어 참조 세트가 필요");
+  await page.goto("/#/tts");
+  const form = page.getByTestId("tts-form");
+  await form.getByLabel("TTS 모델", { exact: true }).selectOption("zonos3-mini");
+  await expect(form.getByTestId("tts-env-not-installed")).toHaveCount(0);
+  // 엔진 고유 옵션(카탈로그 params)이 기본 그룹에 보이고 기본값이 참고 클립 모드다
+  await expect(form.getByTestId("param-speaker_mode")).toHaveValue("reference");
+  await form.getByLabel("참조 세트", { exact: true }).selectOption(`ref:${ref.id}`);
+  await form.getByLabel("대본", { exact: true }).fill("웹 화면에서 만든 첫 번째 문장입니다.\n\n두 번째 문단도 이어서 읽습니다.");
+  await form.getByTestId("param-seed").fill("4242");
+  await form.getByTestId("tts-params-advanced").locator("summary").click();
+  await form.getByTestId("param-verify").check();
+  await form.getByRole("button", { name: "생성" }).click();
+  await expect(page.getByTestId("tts-job")).toHaveAttribute("data-status", "done", { timeout: 14 * 60_000 });
+  const gid = await page.getByTestId("tts-result").getAttribute("data-gen-id");
+  const g = await (await request.get(API(`/api/generations/${gid}`))).json();
+  expect(g.engine).toBe("zonos3");
+  expect(g.params.speaker_mode).toBe("reference");
+  expect(g.output.duration).toBeGreaterThan(2);
+  console.log("GPU_GEN_ZONOS3", JSON.stringify({ id: g.id, device: g.device, timings: g.timings, output: g.output, parts: g.parts.map((p: any) => ({ i: p.i, ...p.checks, attempts: p.attempts })) }));
+});

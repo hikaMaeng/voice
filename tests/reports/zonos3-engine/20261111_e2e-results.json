@@ -1,0 +1,270 @@
+{
+  "config": {
+    "configFile": "F:\\dev\\voice\\playwright.config.ts",
+    "rootDir": "F:/dev/voice/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "tests/e2e/.artifacts/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "F:/dev/voice/tests/e2e/.artifacts/out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "F:/dev/voice/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 900000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "flow.spec.ts",
+      "file": "flow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "모델 관리: 카탈로그·라이선스 배지·상태",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1760,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-11T07:18:51.452Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f353db48c569834dc22b-66c0715418def2676369",
+          "file": "flow.spec.ts",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "설정: 쓸 GPU 를 웹에서 고른다(하드코딩 아님)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1094,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeNull\"",
+                      "duration": 64
+                    },
+                    {
+                      "title": "Expect \"poll toEqual\"",
+                      "duration": 62
+                    }
+                  ],
+                  "startTime": "2026-11-11T07:18:53.575Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f353db48c569834dc22b-bddf4435823ea3f9daab",
+          "file": "flow.spec.ts",
+          "line": 79,
+          "column": 1
+        },
+        {
+          "title": "참조 세트 → TTS → 결과 불러오기 → ASR → SRT (모의 엔진)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-11T07:18:54.682Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f353db48c569834dc22b-14d1597118bd8af97f9d",
+          "file": "flow.spec.ts",
+          "line": 111,
+          "column": 1
+        },
+        {
+          "title": "실제 엔진: Qwen3-TTS 1.7B 를 웹에서 생성(@gpu)",
+          "ok": true,
+          "tags": [
+            "gpu)"
+          ],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 140803,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "GPU_GEN {\"id\":\"20261111-161925-2d1b83\",\"device\":[{\"index\":0,\"name\":\"NVIDIA GeForce RTX 4080\",\"uuid\":\"GPU-a51f23d1-b454-3d01-8187-5550eef890c2\"}],\"timings\":{\"wait_load_s\":82.89,\"gen_s\":10.36,\"verify_s\":41.3,\"total_s\":136.25},\"parts\":[{\"i\":0,\"basic\":\"ok\",\"lead_low_s\":0,\"match\":1,\"heard\":\"웹 화면에서 만든 첫 번째 문장입니다.\",\"verify_model\":\"fw-large-v3\",\"tail_noise_s\":0,\"attempts\":1},{\"i\":1,\"basic\":\"ok\",\"lead_low_s\":0,\"match\":1,\"heard\":\"두 번째 문단도 이어서 읽습니다.\",\"verify_model\":\"fw-large-v3\",\"tail_noise_s\":0,\"attempts\":1}]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-11T07:19:13.635Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f353db48c569834dc22b-d35a464aed78b6765992",
+          "file": "flow.spec.ts",
+          "line": 237,
+          "column": 1
+        },
+        {
+          "title": "실제 엔진: ZONOS3-Mini 를 웹에서 생성(@gpu)",
+          "ok": true,
+          "tags": [
+            "gpu)"
+          ],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 229824,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "GPU_GEN_ZONOS3 {\"id\":\"20261111-162146-c66c18\",\"device\":[{\"index\":0,\"name\":\"NVIDIA GeForce RTX 4080\",\"uuid\":\"GPU-a51f23d1-b454-3d01-8187-5550eef890c2\"}],\"timings\":{\"wait_load_s\":44.46,\"gen_s\":177.74,\"verify_s\":1.32,\"total_s\":224.78},\"output\":{\"file\":\"output.wav\",\"sr\":44100,\"duration\":4.885,\"sha256\":\"0a7c92fc988df4b730e49cfbfcf7cdd6efe1747cbbff03c05df425a8039ea795\"},\"parts\":[{\"i\":0,\"basic\":\"ok\",\"lead_low_s\":0,\"match\":1,\"heard\":\"웹화면에서 만든 첫 번째 문장입니다.\",\"verify_model\":\"fw-large-v3\",\"tail_noise_s\":0,\"attempts\":1},{\"i\":1,\"basic\":\"ok\",\"lead_low_s\":0,\"match\":0.9231,\"heard\":\"두번째 문단도 이어서 있습니다.\",\"verify_model\":\"fw-large-v3\",\"tail_noise_s\":0,\"attempts\":1}]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-11T07:21:34.452Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f353db48c569834dc22b-9494e3ea27dd56495443",
+          "file": "flow.spec.ts",
+          "line": 282,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-11T07:18:50.380Z",
+    "duration": 394241.23,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
