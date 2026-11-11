@@ -88,6 +88,10 @@ class Adapter:
                "speaker_cfg_scale": float(p.get("speaker_cfg_scale", 1.0))}
         if p.get("decoder"):
             req["decoder"] = p["decoder"]
+        # 엔진 자체 정규화(zyphra-textnorm). 한국어는 「수 있는→수요일 있는」「일 번→일요일 번」으로 바꾼다(2026-11-11 실측) —
+        # 숫자는 서버가 이미 한글로 풀어 넘기므로 auto 는 한국어에서 끈다
+        tn = p.get("text_normalization") or "auto"
+        req["text_normalization"] = (lang != "ko") if tn == "auto" else tn == "on"
         r = self.synthesize(self.lm, req, assets=self.assets, device=self.device, dtype=self.dtype)
         pcm = np.asarray(r.pcm, dtype=np.float32)
         if pcm.size and np.abs(pcm).max() > 1.0:   # int16 크기 → -1~1

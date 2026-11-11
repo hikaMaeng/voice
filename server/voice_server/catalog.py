@@ -169,6 +169,9 @@ ENGINES: dict[str, dict] = {
             P("min_p", "min_p", "float", 0.0, "", min=0, max=1, step=0.01),
             P("speaker_cfg_scale", "화자 CFG", "float", 1.0, "1 = 끔. 1 보다 크면 참고 목소리 쪽으로 더 민다(계산 2배)", min=1, max=5, step=0.1),
             P("decoder", "디코더", "select", "", "", options=[["", "기본(keep2_plain, 가지친 헤드)"], ["full_mr", "full_mr(원본 헤드, 디코드 약 3배 느림)"]]),
+            P("text_normalization", "엔진 텍스트 정규화", "select", "auto",
+              "ZONOS3 자체 정규화. 한국어는 「수 있는」을 「수요일 있는」으로 바꾸는 결함이 있어 auto 는 한국어에서 끈다(숫자는 서버의 「숫자를 한글로」가 맡는다)",
+              options=[["auto", "자동(한국어 끔 · 그 밖 켬)"], ["on", "켬"], ["off", "끔"]]),
         ],
     },
     # ───────────────────────── ASR ─────────────────────────
