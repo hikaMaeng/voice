@@ -2,8 +2,13 @@
 
 ## 실행
 
-- 도커를 쓰지 않는다(사용자 지시). 표준 배포 진입점 `npm run deploy` 가 compose 대신 같은 계약을 맡는다:
-  로컬 빌드(uv sync · npm ci · vite build) → **이전 인스턴스 제거**(PID 파일의 프로세스 트리 종료 + 포트 해제 확인) → 새 인스턴스 기동 → health 확인.
+- 서버와 엔진 작업자는 컨테이너에 넣지 않는다(GPU · 엔진 환경을 바로 쓴다). 웹 화면만 Docker 컨테이너 `voice-dashboard` 가 서빙한다
+  (2026-12-03 사용자 지시 「이 pc의 도커에서 서빙해」). 이미지는 공용 nginx 그대로 쓰고 저장소 파일은 바인드 마운트로만 넣는다.
+- 표준 배포 진입점은 `npm run deploy` 다. 로컬 빌드(uv sync · npm ci · vite build) → **이전 인스턴스 제거**(PID 파일의 프로세스 트리 종료 + 포트 해제 확인)
+  → 새 인스턴스 기동 → health 확인 → 대시보드 컨테이너 `down --remove-orphans` 후 `up -d`.
+- 대시보드 컨테이너는 새 Docker 네트워크를 만들지 않고 기본 bridge 를 쓴다. 이 PC 의 Docker 는 주소 풀이 다 찼다(2026-12-03).
+- 저장소 폴더 밖에 아무것도 쓰지 않는다(2026-12-02 사용자 지시). uv 파이썬 · 캐시 · 임시 폴더는 `.uv/` · `.cache/` · `.tmp/` 로 돌린다
+  (`scripts/voice.mjs` 의 `LOCAL`, `server/voice_server/config.py` 의 `LOCAL_ENV`). 모델 가중치만 NAS(`model_root`). 폴더 표는 [usage.md](usage.md) 「폴더 구조」.
 - 서버는 기본 `127.0.0.1` 에만 연다. 인증이 없으므로 `0.0.0.0` 은 믿는 LAN 에서만.
 - 엔진 환경은 엔진마다 따로(`envs/<env>`). 서버 환경에 torch 를 넣지 않는다.
 - 작업자는 `HF_HUB_OFFLINE=1` 로 돈다 — 받기는 서버의 「받기」 작업만 한다.

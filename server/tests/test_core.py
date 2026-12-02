@@ -3,10 +3,9 @@ from __future__ import annotations
 
 import io
 import os
-import tempfile
 import time
 
-os.environ.setdefault("VOICE_DATA_DIR", tempfile.mkdtemp(prefix="voice-test-"))
+# 데이터 폴더는 conftest.py 가 저장소 안 .tmp 에 만든다
 os.environ["VOICE_TEST_ENGINES"] = "1"
 
 import numpy as np  # noqa: E402
@@ -112,6 +111,36 @@ def test_mock_flow_reproducible(client):
     a = _wait(client, client.post("/api/asr", json={"model": "mock-asr", "upload_id": up["id"]}).json()["id"])
     srt = client.get(f"/api/transcripts/{a['result']['transcript_id']}/export?fmt=srt").text
     assert "-->" in srt
+
+
+def test_failed_jobs_leave_no_folder(client):
+    """참조 세트·생성이 기록 전에 실패하면 그 작업이 만든 폴더도 없어야 한다(DB 가 모르는 폴더를 남기지 않는다)."""
+    from voice_server import tasks as T
+    sr = 16000
+    b = io.BytesIO()
+    sf.write(b, (0.2 * np.sin(2 * np.pi * 180 * np.arange(sr * 3) / sr)).astype(np.float32), sr, format="WAV")
+    up = client.post("/api/uploads", files={"file": ("f.wav", b.getvalue(), "audio/wav")}).json()
+    refs0, gens0 = set(os.listdir(T.REFS)), set(os.listdir(T.GENS))
+    # 참조 세트: 폴더와 clip.wav 를 만든 뒤 전사문이 비어 실패한다(API 는 이 요청을 앞에서 막으므로 작업 함수를 바로 부른다)
+    import threading
+
+    class _Job:
+        params = {"upload_id": up["id"], "mode": "manual", "start": 0.2, "end": 2.5, "language": "ko", "text": "",
+                  "consent": {"basis": "self", "agreed": True}}
+        cancel = threading.Event()
+
+        def set(self, **kw):
+            pass
+
+        def say(self, line):
+            pass
+    with pytest.raises(RuntimeError, match="전사문"):
+        T.ref_job(_Job())
+    # 생성: 결과 폴더를 만든 뒤 참조 세트가 없어 실패한다
+    g = client.post("/api/tts", json={"model": "mock-tts", "text": "하나.", "language": "ko", "ref_id": "no-such-ref"}).json()
+    assert _wait(client, g["id"])["status"] == "error"
+    assert set(os.listdir(T.REFS)) == refs0
+    assert set(os.listdir(T.GENS)) == gens0
 
 
 def test_cancel_kills_worker(client):

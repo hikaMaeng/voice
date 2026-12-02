@@ -13,3 +13,8 @@ node_modules/
 .voice-server.pid
 *.log
 .speech-api.pid
+
+# 저장소 안에 둔 실행 자원(파이썬·캐시·임시) — 2026-12-02 「프로젝트 폴더 외엔 어디에도」
+/.uv/
+/.cache/
+/.tmp/

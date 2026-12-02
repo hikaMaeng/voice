@@ -55,6 +55,11 @@ class Store:
         with self._lock, self._db:
             self._db.execute(f"DELETE FROM {table} WHERE id=?", (id_,))
 
+    def close(self) -> None:
+        """연결을 닫는다(Windows 는 열린 voice.db 를 지우지 못한다 — 시험이 끝난 뒤 데이터 폴더를 지울 때 쓴다)."""
+        with self._lock:
+            self._db.close()
+
 
 def new_id() -> str:
     return time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]

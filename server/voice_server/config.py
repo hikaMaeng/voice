@@ -19,6 +19,27 @@ DATA = Path(os.environ.get("VOICE_DATA_DIR") or ROOT / "data").resolve()
 ENVS_DIR = Path(os.environ.get("VOICE_ENVS_DIR") or ROOT / "envs").resolve()   # 엔진별 uv 환경
 VENDOR_DIR = ENGINES_DIR / "vendor"                  # 엔진 코드 저장소·실행 파일(git clone · zip)
 
+# 실행에 쓰는 것은 전부 저장소 안에 둔다(2026-12-02 사용자 지시 「g드라이브의 프로젝트 폴더외엔 어디에도 관련 파일이
+# 존재해서는 안된다」). 모델 가중치만 예외로 NAS(model_root). 여기서 정한 값은 이 서버가 띄우는 uv·엔진 작업자가 물려받는다.
+# 엔진 패키지들이 스스로 쓰는 캐시(HF·torch hub·nltk cmudict·modelscope wetext)도 기본 위치(C:\Users\…)가 아니라 .cache 로.
+LOCAL_ENV = {
+    "UV_PYTHON_INSTALL_DIR": ROOT / ".uv" / "python",   # 엔진 환경이 기대는 파이썬 인터프리터
+    "UV_CACHE_DIR": ROOT / ".uv" / "cache",
+    "HF_HOME": ROOT / ".cache" / "huggingface",
+    "TORCH_HOME": ROOT / ".cache" / "torch",
+    "NLTK_DATA": ROOT / ".cache" / "nltk_data",
+    "MODELSCOPE_CACHE": ROOT / ".cache" / "modelscope",
+    "XDG_CACHE_HOME": ROOT / ".cache",
+    "TMP": ROOT / ".tmp", "TEMP": ROOT / ".tmp",
+}
+for _k, _v in LOCAL_ENV.items():
+    if os.environ.get("VOICE_EXTERNAL_PATHS") != "1":   # 끄는 스위치(시험·다른 배치용). 기본은 강제
+        Path(_v).mkdir(parents=True, exist_ok=True)
+        os.environ[_k] = str(_v)
+os.environ.setdefault("UV_PYTHON_PREFERENCE", "only-managed")   # 시스템 파이썬(저장소 밖)을 고르지 않게
+import tempfile as _tempfile  # noqa: E402
+_tempfile.tempdir = None      # TMP 를 바꾼 뒤 tempfile 이 다시 읽게
+
 
 def _default_model_root() -> str:
     # 사용자 방침: 모델 가중치는 NAS(\\192.168.0.13\file-station\models\<owner>\<repo>).

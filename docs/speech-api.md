@@ -5,6 +5,9 @@ voice 서비스에서 「샘플 목소리로 대본 읽기」만 떼어 낸 HTTP
 * 실행: 이 PC(2026-12-02 사용자 지시 「이 서비스는 이 pc에 구현한다」). 주소 `http://127.0.0.1:8770`
 * 코드: `server/voice_server/speech.py`(경로·스트리밍), `speech_app.py`(단독 서버), `static/speech_player.html`(재생기)
 * 엔진 작업자, GPU 스케줄러, 참조 세트 저장소는 voice 서버 코드를 그대로 쓴다. voice 서버도 같은 `/v1` 경로를 연다.
+* 평소 운영(`npm run deploy`)에서는 speech-api 를 따로 띄우지 않는다. voice 서버(8765, 네이티브)가 `/v1` 과 `/player` 를 열고,
+  Docker 대시보드 `http://127.0.0.1:8780` 이 그 경로를 버퍼링 없이 넘긴다(`docker/dashboard/default.conf.template`).
+  재생기는 `http://127.0.0.1:8780/player`. 단독 서버(8770)는 웹 화면 없이 API 만 쓸 때다.
 
 ## 실행
 

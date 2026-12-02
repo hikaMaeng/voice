@@ -5,10 +5,9 @@ import base64
 import io
 import json
 import os
-import tempfile
 import time
 
-os.environ.setdefault("VOICE_DATA_DIR", tempfile.mkdtemp(prefix="voice-test-"))
+# 데이터 폴더는 conftest.py 가 저장소 안 .tmp 에 만든다
 os.environ["VOICE_TEST_ENGINES"] = "1"
 os.environ["SPEECH_PRELOAD"] = "0"
 

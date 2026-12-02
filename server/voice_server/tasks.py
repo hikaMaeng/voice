@@ -126,7 +126,22 @@ def asr_job(job) -> dict:
 
 # ───────────────────────── 참조 세트 ─────────────────────────
 
+def _drop_on_error(d: Path, fn, *args) -> dict:
+    """기록(DB 행)을 쓰기 전에 실패·취소되면 그 작업이 만든 폴더 `d` 를 지운다 — DB 가 모르는 폴더를 data 에 남기지 않는다.
+    (2026-12-03 정리 때 실패한 참조 세트·생성의 잔여 폴더 3개가 나왔다.)"""
+    try:
+        return fn(*args)
+    except BaseException:
+        shutil.rmtree(d, ignore_errors=True)
+        raise
+
+
 def ref_job(job) -> dict:
+    rid = new_id()
+    return _drop_on_error(REFS / rid, _ref_job, job, rid)
+
+
+def _ref_job(job, rid: str) -> dict:
     p = job.params
     up = store.get("uploads", p["upload_id"])
     if not up:
@@ -134,7 +149,6 @@ def ref_job(job) -> dict:
     consent = p.get("consent") or {}
     if not consent.get("agreed") or consent.get("basis") not in ("self", "other_consent", "licensed", "synthetic"):
         raise RuntimeError("목소리 사용 동의(근거)를 고르고 확인해야 참조 세트를 만들 수 있다")
-    rid = new_id()
     d = REFS / rid
     d.mkdir(parents=True)
     shutil.copy2(UPLOADS / up["id"] / up["file"], d / ("source" + Path(up["file"]).suffix))
@@ -280,6 +294,11 @@ def _fit_ref(snap: dict, ref: dict | None, gdir: Path, max_s: float, job=None) -
 
 
 def tts_job(job) -> dict:
+    gid = new_id()
+    return _drop_on_error(GENS / gid, _tts_job, job, gid)
+
+
+def _tts_job(job, gid: str) -> dict:
     p = job.params
     model_id = p["model"]
     eng = MODELS[model_id]["engine"]
@@ -288,7 +307,6 @@ def tts_job(job) -> dict:
     seed = params["seed"] if params["seed"] >= 0 else random.randint(0, 2**31 - 1)
     params["seed"] = seed
     language = p.get("language") or "ko"
-    gid = new_id()
     gdir = GENS / gid
     (gdir / "parts").mkdir(parents=True)
     ref = _ref_for({**p, "job": job}, gdir)

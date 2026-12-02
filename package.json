@@ -19,8 +19,8 @@
     "speech:stop": "node scripts/voice.mjs stop --speech",
     "speech:status": "node scripts/voice.mjs status --speech",
     "dev:web": "npm --prefix web run dev",
-    "test:unit": "uv run --frozen pytest -q",
-    "test:e2e": "playwright test"
+    "test:unit": "node scripts/voice.mjs unit",
+    "test:e2e": "node scripts/voice.mjs e2e"
   },
   "devDependencies": {
     "@playwright/test": "1.55.1"

@@ -34,3 +34,5 @@ dev = ["pytest==8.4.2", "httpx==0.28.1"]
 
 [tool.pytest.ini_options]
 testpaths = ["server/tests"]
+# 캐시도 저장소 안 임시 폴더로(루트에 .pytest_cache 를 만들지 않는다)
+cache_dir = ".tmp/pytest_cache"

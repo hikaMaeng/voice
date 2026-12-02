@@ -1,0 +1,22 @@
+# 대시보드·설정 화면(웹)만 컨테이너로 띄운다. 서버·엔진은 네이티브(npm run deploy) — GPU·작업자가 이 PC 에서 바로 돈다.
+# 이미지는 공용 nginx 그대로이고 저장소 파일은 바인드 마운트로만 들어간다(Docker 저장소에 이 프로젝트 파일을 남기지 않는다).
+# 컨테이너는 host.docker.internal 로 이 PC 의 서버(127.0.0.1:VOICE_PORT)에 붙는다.
+name: voice
+
+services:
+  dashboard:
+    image: nginx:1.27-alpine
+    container_name: voice-dashboard
+    ports:
+      - "127.0.0.1:${VOICE_DASHBOARD_PORT:-8780}:80"
+    environment:
+      VOICE_UPSTREAM: "host.docker.internal:${VOICE_PORT:-8765}"
+    volumes:
+      - ./web/dist:/usr/share/nginx/html:ro
+      - ./docker/dashboard/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # 새 네트워크를 만들지 않는다 — 이 PC 의 Docker 는 다른 프로젝트 네트워크로 주소 풀이 다 찼다
+    # (「all predefined address pools have been fully subnetted」, 2026-12-03). 기본 bridge 로 충분하다(서버는 호스트에 있다)
+    network_mode: bridge
+    restart: unless-stopped

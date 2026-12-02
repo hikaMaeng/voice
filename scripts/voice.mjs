@@ -9,6 +9,11 @@
 // 환경 변수: VOICE_PORT(8765) · VOICE_HOST(127.0.0.1) · VOICE_DATA_DIR(./data) · VOICE_ENVS_DIR(./envs)
 // --speech: 음성 합성 API 단독 서비스(speech-api, docs/speech-api.md)를 다룬다 — SPEECH_PORT(8770) · SPEECH_HOST(127.0.0.1)
 //           웹(web/dist) 빌드는 하지 않는다(재생기는 서버가 /player 로 직접 준다)
+//   node scripts/voice.mjs unit [-- pytest 인자]   단위·통합 시험
+//   node scripts/voice.mjs e2e  [-- playwright 인자] 브라우저 시험(브라우저도 저장소 .cache 에 받는다)
+//   node scripts/voice.mjs uv   -- <uv 인자>       저장소 안 경로로 uv 를 부른다(예: uv -- run python scripts/x.py)
+// 실행에 쓰는 파이썬·캐시·임시 폴더는 전부 저장소 안(.uv/ .cache/ .tmp/)이다 — 아래 LOCAL 과 server/voice_server/config.py
+// 대시보드·설정 화면은 Docker 컨테이너(docker-compose.yml 의 dashboard)가 web/dist 를 서빙하고 API 는 이 서버로 넘긴다
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -21,14 +26,32 @@ const PORT = SPEECH ? process.env.SPEECH_PORT || "8770" : process.env.VOICE_PORT
 const HOST = SPEECH ? process.env.SPEECH_HOST || "127.0.0.1" : process.env.VOICE_HOST || "127.0.0.1";
 const DATA = path.resolve(process.env.VOICE_DATA_DIR || path.join(ROOT, "data"));
 const PIDFILE = path.join(ROOT, SPEECH ? ".speech-api.pid" : ".voice-server.pid");
+// 저장소 밖에 아무것도 쓰지 않게(2026-12-02 사용자 지시). 모델 가중치만 NAS(설정 model_root)
+const LOCAL = {
+  UV_PYTHON_INSTALL_DIR: path.join(ROOT, ".uv", "python"),
+  UV_CACHE_DIR: path.join(ROOT, ".uv", "cache"),
+  UV_PYTHON_PREFERENCE: "only-managed",
+  npm_config_cache: path.join(ROOT, ".cache", "npm"),
+  PLAYWRIGHT_BROWSERS_PATH: path.join(ROOT, ".cache", "ms-playwright"),
+  TMP: path.join(ROOT, ".tmp"),
+  TEMP: path.join(ROOT, ".tmp"),
+};
+if (process.env.VOICE_EXTERNAL_PATHS !== "1") {
+  for (const [k, v] of Object.entries(LOCAL)) {
+    if (k !== "UV_PYTHON_PREFERENCE") fs.mkdirSync(v, { recursive: true });
+    process.env[k] = v;
+  }
+}
 const WIN = process.platform === "win32";
 const URL_ = `http://${HOST === "0.0.0.0" ? "127.0.0.1" : HOST}:${PORT}`;
 
 function run(cmd, args, opts = {}) {
   console.log(`$ ${cmd} ${args.join(" ")}`);
   // Windows 의 npm 은 npm.cmd 라 셸이 필요하다 — 인자를 배열로 셸에 넘기면 Node 가 경고하므로 한 줄로 넘긴다(인자에 공백 없음)
+  // 공백·특수 문자가 든 인자(uv -- run … --text "두 단어")는 따옴표로 감싼다
+  const q = (a) => (/[\s"&|<>^]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a);
   const r = WIN
-    ? spawnSync(`${cmd} ${args.join(" ")}`, { stdio: "inherit", cwd: ROOT, shell: true, ...opts })
+    ? spawnSync(`${cmd} ${args.map(q).join(" ")}`, { stdio: "inherit", cwd: ROOT, shell: true, ...opts })
     : spawnSync(cmd, args, { stdio: "inherit", cwd: ROOT, ...opts });
   if (r.status !== 0) {
     console.error(`실패(코드 ${r.status}): ${cmd} ${args.join(" ")}`);
@@ -108,6 +131,16 @@ async function stop() {
   return false;
 }
 
+function dashboard(up) {
+  // 대시보드 컨테이너: 끄고(이전 것 제거) 다시 올린다. 이미지는 공용 nginx — 저장소 파일은 바인드 마운트로만 들어간다
+  if (!spawnSync("docker", ["--version"], { encoding: "utf8", shell: WIN }).stdout) {
+    console.log("docker 없음 — 대시보드 컨테이너는 건너뛴다(웹은 서버 주소로도 열린다)");
+    return;
+  }
+  run("docker", ["compose", "down", "--remove-orphans"]);
+  if (up) run("docker", ["compose", "up", "-d"]);
+}
+
 async function startDetached() {
   fs.mkdirSync(path.join(DATA, "logs"), { recursive: true });
   const logPath = path.join(DATA, "logs", SPEECH ? "speech-api.log" : "server.log");
@@ -139,7 +172,7 @@ function startViaWmi(logPath) {
   const where = spawnSync("where uv", { shell: true, encoding: "utf8" });
   const uv = (where.stdout || "").split(/\r?\n/).find((l) => l.trim()) || "uv";
   const keep = ["VOICE_DATA_DIR", "VOICE_ENVS_DIR", "VOICE_TEST_ENGINES", "UV_CACHE_DIR", "UV_PYTHON_INSTALL_DIR", "HF_ENDPOINT", "HF_TOKEN",
-                "SPEECH_PRELOAD", "SPEECH_CORS_ORIGINS"];
+                "SPEECH_PRELOAD", "SPEECH_CORS_ORIGINS", ...Object.keys(LOCAL)];
   const sets = keep.filter((k) => process.env[k]).map((k) => `set "${k}=${process.env[k]}"&& `).join("");
   const line = `cmd.exe /c "${sets}set "PATH=${path.dirname(uv)};%PATH%"&& set PYTHONUTF8=1&& "${uv.trim()}" run --frozen ${BIN} --host ${HOST} --port ${PORT} >> "${logPath}" 2>&1"`;
   const ps = `$r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=$env:VOICE_CMD; CurrentDirectory=$env:VOICE_CWD}; if ($r.ReturnValue -ne 0) { exit 1 }; $r.ProcessId`;
@@ -156,16 +189,30 @@ function startViaWmi(logPath) {
 }
 
 const cmd = process.argv[2] || "status";
+function rest() {   // "--" 뒤의 인자(없으면 --speech 를 뺀 나머지)
+  const i = process.argv.indexOf("--");
+  return (i >= 0 ? process.argv.slice(i + 1) : process.argv.slice(3)).filter((a) => a !== "--speech");
+}
 if (cmd === "setup") setup();
 else if (cmd === "build") build();
 else if (cmd === "start") run("uv", ["run", "--frozen", BIN, "--host", HOST, "--port", PORT]);
-else if (cmd === "stop") process.exit((await stop()) ? 0 : 1);
+else if (cmd === "stop") {
+  const ok = await stop();
+  if (!SPEECH) dashboard(false);
+  process.exit(ok ? 0 : 1);
+}
 else if (cmd === "deploy") {
   setup();
   if (!SPEECH) build();
   if (!(await stop())) process.exit(1);
   await startDetached();
-} else if (cmd === "status") {
+  if (!SPEECH) dashboard(true);
+} else if (cmd === "unit") run("uv", ["run", "--frozen", "pytest", "-q", ...rest()]);
+else if (cmd === "e2e") {
+  run("npx", ["playwright", "install", "chromium"]);
+  run("npx", ["playwright", "test", ...rest()]);
+} else if (cmd === "uv") run("uv", rest());
+else if (cmd === "status") {
   const h = await health(1500);
   console.log(h ? `실행 중 ${URL_} · ${JSON.stringify(h.service)}` : "꺼져 있음");
 } else {
