@@ -24,7 +24,8 @@
 | 계약 | 뜻 |
 |---|---|
 | 해시 라우팅 | `#/models` `#/tts` `#/results` `#/results/<id>`(상세 열림) `#/asr` `#/jobs` `#/settings`. 해시 없으면 `#/tts` |
-| `nav[aria-label=주 메뉴]` · `main-nav` · `nav-<route>` | 탭 링크. 현재 탭은 `aria-current="page"` |
+| `aside[aria-label=사이드바]` | 왼쪽 사이드바(Codex 와 같은 배치). 폭 760px 이하에서는 위쪽 띠로 접힌다 |
+| `nav[aria-label=주 메뉴]` · `main-nav` · `nav-<route>` | 사이드바 안 화면 링크. 현재 화면은 `aria-current="page"` |
 | `main` · `page-<route>` | 화면마다 `main` 하나, 제목 `h1#page-title` |
 | `active-job-count` | `role=status`, `data-count`=실행 중 작업 수 |
 | `catalog-error` | 카탈로그 불러오기 실패 |
@@ -166,3 +167,33 @@
 | `voice-name` · `voice-file` · `voice-consent` · `voice-text` · `voice-create` · `voice-status` | 목소리 만들기 |
 
 `body[data-state]` 가 `idle|playing|paused` 로 조작 상태를 알린다. Web Audio 상태는 `window.speechPlayer.ctx` 로 읽는다.
+
+## 디자인 토큰
+
+웹(`web/src/styles.css` 의 `:root`)과 재생기(`speech_player.html` 의 `<style>`)는 같은 값을 쓴다.
+기준은 Codex 데스크톱 앱 다크 모드다. 2026-12-03 사용자가 준 스크린샷(1452×1119)에서 픽셀을 직접 읽었다.
+화면은 다크 하나만 쓴다(`color-scheme: dark`). OS 가 라이트 모드여도 모양이 같다.
+
+| 토큰 | 값 | 스크린샷에서 읽은 곳 |
+|---|---|---|
+| `--app-bg` · `--surface` | `#1c1c1c` | 사이드바 · 창 제목줄 |
+| `--bg` | `#181818` | 대화 본문 바탕 |
+| `--divider` · `--surface-2` | `#212121` | 사이드바와 본문 사이 1px 선 |
+| `--raised` · `--border` | `#2e2e2e` | 선택된 사이드바 항목 · 사용자 말풍선 |
+| `--code-bg` | `#303030` | 본문 인라인 코드 칩 |
+| `--input-bg` · `--input-border` | `#343434` · `#383838` | 작성창 바탕 · 테두리 |
+| `--scroll` | `#464646` | 스크롤 표시 |
+| `--text` · `--text-strong` | `#f3f3f3` · `#ffffff` | 본문 글자(가장 많은 밝은 색) · 굵은 글자 |
+| `--text-side` | `#d1d1d1` | 사이드바 항목 글자 |
+| `--muted` · `--label` · `--faint` | `#8b8b8b` · `#8d8d8d` · `#666666` | 시각 · 구역 이름 · 작성창 안내 문구 |
+| `--link` · `--info` | `#2c67c5` | 본문 링크(가장 진한 픽셀) |
+| `--warn` | `#de5408` | 「전체 액세스」 주황 글자 |
+| `--accent` · `--accent-text` | `#ffffff` · `#000000` | 보내기 버튼(흰 원, 검은 화살표). 주 버튼(`button.primary`)이 이 모양이다 |
+| `--count-bg` | `#f1f1f1` | 사이드바 알림 숫자 |
+| `--ok` · `--bad` | `#3fb950` · `#f85149` | 스크린샷에 없다. 밝기를 맞춰 고른 값 |
+
+| 모양 | 값 | 근거 |
+|---|---|---|
+| 글꼴 | `"Segoe UI"`, `"Malgun Gothic"` 순 · 15px · 줄 간격 1.53 | 본문 한글 글자 높이 14~15px, 줄 간격 23px |
+| 제목(`h1`·`h2`) | 15px · 600 | 대화 제목줄 |
+| 모서리 | 사이드바 항목 · 버튼 8px, 카드 · 입력 12px, 여러 줄 입력 · 인용 20px, 주 버튼 원형 | 선택 항목 · 말풍선 · 작성창 모서리 |

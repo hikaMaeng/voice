@@ -1,74 +1,124 @@
+/*
+ * 디자인 토큰 — Codex 데스크톱 앱 다크 모드(2026-12-03 스크린샷 픽셀 측정값)에 맞춘다.
+ * 측정값과 출처 위치는 docs/ui-contract.md 「디자인 토큰」 표에 있다. 측정하지 않은 상태색(ok·bad)은 따로 표시했다.
+ * 화면은 다크 하나만 쓴다(OS 가 라이트여도 같은 모양).
+ */
 :root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --text: #1b1f24;
-  --muted: #5f6b7a;
-  --border: #d9dee5;
-  --accent: #2f6fde;
-  --accent-text: #ffffff;
-  --ok-bg: #e3f5e8;
-  --ok: #1b7a3a;
-  --bad-bg: #fde7e7;
-  --bad: #b42323;
-  --warn-bg: #fff3d6;
-  --warn: #8a5a00;
-  --info-bg: #e5eefc;
-  --info: #2554a8;
-  --muted-bg: #eceff3;
-  --radius: 8px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  /* 바탕 */
+  --app-bg: #1c1c1c; /* 사이드바·창 테두리 */
+  --bg: #181818; /* 본문 */
+  --divider: #212121; /* 사이드바 | 본문 경계 1px */
+  --surface: #1c1c1c; /* 카드 */
+  --surface-2: #212121; /* 카드 안 카드·표 머리 */
+  --raised: #2e2e2e; /* 선택된 사이드바 항목·사용자 말풍선·보조 버튼 */
+  --raised-hover: #343434;
+  --code-bg: #303030; /* 인라인 코드 칩 */
+  --input-bg: #343434; /* 입력창(Codex 작성창) */
+  --input-border: #383838;
+  --border: #2e2e2e;
+  --scroll: #464646;
+  /* 글자 */
+  --text: #f3f3f3; /* 본문 */
+  --text-strong: #ffffff; /* 제목·강조 */
+  --text-side: #d1d1d1; /* 사이드바 항목 */
+  --muted: #8b8b8b; /* 시각·보조 설명 */
+  --label: #8d8d8d; /* 사이드바 구역 이름·아이콘 */
+  --faint: #666666; /* 입력 안내(placeholder) */
+  --link: #2c67c5;
+  /* 주 버튼 = Codex 보내기 버튼(흰 원, 검은 아이콘) */
+  --accent: #ffffff;
+  --accent-text: #000000;
+  --count-bg: #f1f1f1; /* 사이드바 알림 숫자 */
+  --count-text: #181818;
+  /* 상태색 — warn(주황)·info(파랑)는 측정값, ok·bad 는 스크린샷에 없어 같은 채도·밝기로 고른 값 */
+  --warn: #de5408;
+  --warn-bg: rgba(222, 84, 8, 0.16);
+  --info: #2c67c5;
+  --info-text: #7aa5e8;
+  --info-bg: rgba(44, 103, 197, 0.18);
+  --ok: #3fb950;
+  --ok-bg: rgba(63, 185, 80, 0.15);
+  --bad: #f85149;
+  --bad-bg: rgba(248, 81, 73, 0.15);
+  --muted-bg: #2e2e2e;
+  /* 모양 */
+  --radius: 12px; /* 카드 */
+  --radius-sm: 8px; /* 사이드바 항목·버튼 */
+  --radius-input: 12px;
+  --radius-lg: 20px; /* 말풍선·작성창 */
+  --shadow: none;
+  font-family: "Segoe UI", system-ui, -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   font-size: 15px;
-  line-height: 1.5;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14171b;
-    --surface: #1c2026;
-    --surface-2: #242a31;
-    --text: #e4e8ed;
-    --muted: #97a3b2;
-    --border: #333b45;
-    --accent: #5b93f0;
-    --accent-text: #0b1220;
-    --ok-bg: #133222;
-    --ok: #6fd393;
-    --bad-bg: #3a1818;
-    --bad: #ff8a8a;
-    --warn-bg: #3a2d10;
-    --warn: #f3c46a;
-    --info-bg: #182a48;
-    --info: #9cc0ff;
-    --muted-bg: #2a3038;
-    --shadow: none;
-  }
+  line-height: 1.53; /* 15px 에 줄 간격 23px(측정) */
+  color-scheme: dark;
+  scrollbar-color: var(--scroll) transparent;
 }
 
 * {
   box-sizing: border-box;
 }
+html,
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
 }
 a {
-  color: var(--accent);
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
 }
 h1 {
-  font-size: 1.4rem;
-  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin: 0;
+  padding: 14px 0 16px;
 }
 h2 {
-  font-size: 1.15rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong);
   margin: 0;
 }
 h3 {
-  font-size: 1rem;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong);
   margin: 12px 0 6px;
+}
+strong,
+b {
+  color: var(--text-strong);
+}
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--code-bg);
+  color: var(--text-strong);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+::placeholder {
+  color: var(--faint);
+}
+::selection {
+  background: rgba(44, 103, 197, 0.45);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 .sr-only {
   position: absolute;
@@ -79,65 +129,122 @@ h3 {
   white-space: nowrap;
 }
 
-/* ── 상단 ── */
-.topbar {
+/* ── 셸: 사이드바 | 본문 (Codex 와 같은 배치) ── */
+.shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
   position: sticky;
   top: 0;
-  z-index: 10;
+  height: 100vh;
+  overflow-y: auto;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  padding: 8px 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 10px;
+  background: var(--app-bg);
+  border-right: 1px solid var(--divider);
 }
 .brand {
+  font-size: 18px;
   font-weight: 700;
-  text-decoration: none;
-  color: var(--text);
+  color: var(--text-strong);
+  padding: 4px 12px 10px;
 }
-.topbar nav ul {
+.brand:hover {
+  text-decoration: none;
+}
+.sidebar-label {
+  margin: 8px 0 4px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--label);
+}
+.sidebar nav ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  flex-direction: column;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.topbar nav a {
-  display: inline-flex;
+.sidebar nav a {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
+  gap: 8px;
+  padding: 5px 12px;
+  min-height: 31px;
+  border-radius: var(--radius-sm);
+  color: var(--text-side);
+}
+.sidebar nav a:hover {
+  background: var(--raised);
   text-decoration: none;
-  color: var(--text);
 }
-.topbar nav a:hover {
-  background: var(--surface-2);
+.sidebar nav a[aria-current="page"] {
+  background: var(--raised);
+  color: var(--text-strong);
 }
-.topbar nav a[aria-current="page"] {
-  background: var(--accent);
-  color: var(--accent-text);
+.nav-label {
+  flex: 1;
 }
 .count {
-  background: var(--warn-bg);
-  color: var(--warn);
+  background: var(--count-bg);
+  color: var(--count-text);
   border-radius: 999px;
-  padding: 0 7px;
-  font-size: 0.8rem;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 11px;
   font-weight: 700;
+  line-height: 18px;
+  text-align: center;
 }
 .active-jobs {
-  margin: 0 0 0 auto;
-  font-size: 0.85rem;
+  margin: auto 0 0;
+  padding: 8px 12px 0;
+  font-size: 13px;
   color: var(--muted);
 }
 main {
-  padding: 16px;
-  max-width: 1600px;
-  margin: 0 auto;
+  min-width: 0;
+  padding: 0 24px 24px;
+  background: var(--bg);
+}
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    position: sticky;
+    z-index: 10;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--divider);
+  }
+  .sidebar-label {
+    display: none;
+  }
+  .brand {
+    padding: 4px 8px;
+  }
+  .sidebar nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .active-jobs {
+    margin: 0 0 0 auto;
+    padding: 0;
+  }
+  main {
+    padding: 0 16px 16px;
+  }
 }
 
 /* ── 배치 ── */
@@ -187,11 +294,12 @@ form.row {
 }
 .card.inner {
   background: var(--surface-2);
+  border-color: var(--divider);
   box-shadow: none;
 }
 .sticky {
   position: sticky;
-  top: 64px;
+  top: 16px;
 }
 @media (max-width: 1000px) {
   .sticky {
@@ -268,29 +376,55 @@ select,
 textarea {
   font: inherit;
   color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 6px 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-input);
+  padding: 7px 12px;
   width: 100%;
   min-width: 0;
 }
+input[type="file"] {
+  font: inherit;
+  color: var(--muted);
+}
+input[type="file"]::file-selector-button {
+  font: inherit;
+  color: var(--text);
+  background: var(--raised);
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+select option {
+  background: var(--input-bg);
+  color: var(--text);
+}
 textarea {
   resize: vertical;
+  border-radius: var(--radius-lg);
+  padding: 10px 14px;
 }
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: #5e5e5e;
+}
 button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+a:focus-visible,
+summary:focus-visible,
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
 }
 input[type="checkbox"],
 input[type="radio"] {
   width: 16px;
   height: 16px;
-  accent-color: var(--accent);
+  accent-color: var(--text-side);
 }
 .help {
   color: var(--muted);
@@ -299,12 +433,13 @@ input[type="radio"] {
 button,
 .button-link {
   font: inherit;
+  font-size: 14px;
   cursor: pointer;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
+  border: 1px solid transparent;
+  background: var(--raised);
   color: var(--text);
-  border-radius: 6px;
-  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -313,10 +448,11 @@ button,
 }
 button:hover:not(:disabled),
 .button-link:hover {
-  filter: brightness(0.96);
+  background: var(--raised-hover);
+  text-decoration: none;
 }
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 button.primary {
@@ -324,7 +460,12 @@ button.primary {
   border-color: var(--accent);
   color: var(--accent-text);
   font-weight: 600;
+  border-radius: 999px;
+  padding: 6px 16px;
   align-self: flex-start;
+}
+button.primary:hover:not(:disabled) {
+  background: #e7e7e7;
 }
 button.danger {
   color: var(--bad);
@@ -332,7 +473,10 @@ button.danger {
 button.danger.solid {
   background: var(--bad);
   border-color: var(--bad);
-  color: var(--surface);
+  color: #ffffff;
+}
+button.danger.solid:hover:not(:disabled) {
+  background: #e5443c;
 }
 .confirm {
   display: inline-flex;
@@ -352,10 +496,14 @@ button.danger.solid {
 details > summary {
   cursor: pointer;
   font-weight: 600;
+  color: var(--text-side);
   padding: 4px 0;
 }
+details > summary:hover {
+  color: var(--text-strong);
+}
 .advanced {
-  border: 1px dashed var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 6px 12px;
 }
@@ -385,8 +533,9 @@ td {
 }
 thead th {
   background: var(--surface-2);
-  font-size: 0.82rem;
-  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--label);
   white-space: nowrap;
   position: sticky;
   top: 0;
@@ -394,8 +543,12 @@ thead th {
 tbody th {
   font-weight: 600;
 }
-tr[aria-selected="true"] {
-  background: var(--info-bg);
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+tr[aria-selected="true"],
+tr[aria-selected="true"]:hover {
+  background: var(--raised);
 }
 tr.subrow > td {
   background: var(--surface-2);
@@ -446,7 +599,7 @@ table.kv td {
 }
 .badge-info {
   background: var(--info-bg);
-  color: var(--info);
+  color: var(--info-text);
 }
 .badge-muted {
   background: var(--muted-bg);
@@ -464,7 +617,7 @@ table.kv td {
 .alert {
   background: var(--bad-bg);
   color: var(--bad);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 8px 10px;
   margin: 0;
   white-space: pre-wrap;
@@ -482,8 +635,8 @@ table.kv td {
 .banner {
   background: var(--info-bg);
   color: var(--text);
-  border: 1px solid var(--info);
-  border-radius: 6px;
+  border: 1px solid rgba(44, 103, 197, 0.55);
+  border-radius: var(--radius-sm);
   padding: 8px 12px;
 }
 .banner p {
@@ -513,15 +666,14 @@ table.kv td {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 .quote {
-  background: var(--surface-2);
-  border-left: 3px solid var(--accent);
-  padding: 6px 10px;
+  background: var(--raised);
+  padding: 8px 14px;
   margin: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
   white-space: pre-wrap;
 }
 .card.inner .quote {
-  background: var(--surface);
+  background: var(--raised);
 }
 pre.pre {
   font: inherit;
@@ -549,7 +701,7 @@ pre.pre {
   align-items: center;
   gap: 8px;
   background: var(--surface-2);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 8px 10px;
 }
 .env-box .job-panel {
@@ -594,14 +746,33 @@ td audio {
 }
 progress {
   flex: 1;
-  height: 10px;
-  accent-color: var(--accent);
+  height: 6px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--raised);
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: var(--raised);
+  border-radius: 999px;
+}
+progress::-webkit-progress-value {
+  background: var(--text-side);
+  border-radius: 999px;
+}
+progress::-moz-progress-bar {
+  background: var(--text-side);
+  border-radius: 999px;
 }
 pre.log {
   max-height: 260px;
   overflow: auto;
-  background: var(--surface-2);
-  border-radius: 6px;
+  background: #141414;
+  color: var(--text-side);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
   padding: 8px;
   font-size: 0.78rem;
   margin: 4px 0 0;
@@ -626,7 +797,7 @@ pre.log {
   height: 28px;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   overflow: hidden;
 }
@@ -639,8 +810,8 @@ pre.log {
   border-radius: 3px;
 }
 .tl-seg.on {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--link);
+  border-color: var(--link);
 }
 .tl-head {
   position: absolute;
@@ -669,7 +840,7 @@ ol.segments li {
   border-bottom: 1px solid var(--border);
 }
 ol.segments li.on {
-  background: var(--info-bg);
+  background: var(--raised);
 }
 .seg-time {
   font-size: 0.8rem;

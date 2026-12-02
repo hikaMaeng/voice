@@ -14,6 +14,7 @@
 | 설치 · 실행 · 다른 PC 이식 | [docs/usage.md](docs/usage.md) |
 | 엔진 · 모델 · 라이선스 · 설치 정의 | [docs/internals.md](docs/internals.md) |
 | OpenAI 호환 음성 합성 API(스트리밍) · 브라우저 재생 | [docs/speech-api.md](docs/speech-api.md) |
+| 화면 계약(선택자) · 디자인 토큰(Codex 다크) | [docs/ui-contract.md](docs/ui-contract.md) |
 
 ## 빠른 시작
 

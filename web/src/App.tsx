@@ -42,17 +42,18 @@ export function App() {
   }, [label]);
 
   return (
-    <>
-      <header className="topbar">
+    <div className="shell">
+      <aside className="sidebar" aria-label="사이드바">
         <a className="brand" href="#/tts">
-          voice <span className="muted small">로컬 TTS·ASR</span>
+          voice
         </a>
+        <p className="sidebar-label">로컬 TTS·ASR</p>
         <nav aria-label="주 메뉴" data-testid="main-nav">
           <ul>
             {ROUTES.map((r) => (
               <li key={r.key}>
                 <a href={`#/${r.key}`} aria-current={route === r.key ? "page" : undefined} data-testid={`nav-${r.key}`}>
-                  {r.label}
+                  <span className="nav-label">{r.label}</span>
                   {r.key === "jobs" && active > 0 ? (
                     <span className="count" aria-hidden="true">
                       {active}
@@ -66,7 +67,7 @@ export function App() {
         <p className="active-jobs" role="status" data-testid="active-job-count" data-count={active}>
           실행 중 작업 {active}개
         </p>
-      </header>
+      </aside>
       <main id="main" data-testid={`page-${route}`} aria-labelledby="page-title">
         <h1 id="page-title">{label}</h1>
         <ErrorAlert message={catalogError ? `카탈로그를 불러오지 못했습니다: ${catalogError}` : ""} testid="catalog-error" />
@@ -86,6 +87,6 @@ export function App() {
         {route === "jobs" && <JobsPage />}
         {route === "settings" && <SettingsPage />}
       </main>
-    </>
+    </div>
   );
 }
