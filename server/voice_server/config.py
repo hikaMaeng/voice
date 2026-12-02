@@ -49,6 +49,9 @@ DEFAULTS: dict = {
     "show_test_engines": bool(os.environ.get("VOICE_TEST_ENGINES")),
     "default_tts_model": "qwen3-tts-1.7b-base",
     "default_asr_model": "fw-large-v3",   # 참고 음성 자동 전사·받아쓰기 검증에 쓰는 ASR
+    # 음성 합성 API(/v1, docs/speech-api.md)
+    "speech_default_voice": "",   # voice 를 비우거나 OpenAI 고정 이름(alloy 등)을 줄 때 쓸 참조 세트 id
+    "speech_api_key": "",         # 비우면 인증 없음. 넣으면 Authorization: Bearer <키> 를 요구한다
 }
 
 

@@ -7,16 +7,20 @@
 //   node scripts/voice.mjs stop     백그라운드 서버 종료
 //   node scripts/voice.mjs status   상태
 // 환경 변수: VOICE_PORT(8765) · VOICE_HOST(127.0.0.1) · VOICE_DATA_DIR(./data) · VOICE_ENVS_DIR(./envs)
+// --speech: 음성 합성 API 단독 서비스(speech-api, docs/speech-api.md)를 다룬다 — SPEECH_PORT(8770) · SPEECH_HOST(127.0.0.1)
+//           웹(web/dist) 빌드는 하지 않는다(재생기는 서버가 /player 로 직접 준다)
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PORT = process.env.VOICE_PORT || "8765";
-const HOST = process.env.VOICE_HOST || "127.0.0.1";
+const SPEECH = process.argv.includes("--speech");
+const BIN = SPEECH ? "speech-api" : "voice-server";
+const PORT = SPEECH ? process.env.SPEECH_PORT || "8770" : process.env.VOICE_PORT || "8765";
+const HOST = SPEECH ? process.env.SPEECH_HOST || "127.0.0.1" : process.env.VOICE_HOST || "127.0.0.1";
 const DATA = path.resolve(process.env.VOICE_DATA_DIR || path.join(ROOT, "data"));
-const PIDFILE = path.join(ROOT, ".voice-server.pid");
+const PIDFILE = path.join(ROOT, SPEECH ? ".speech-api.pid" : ".voice-server.pid");
 const WIN = process.platform === "win32";
 const URL_ = `http://${HOST === "0.0.0.0" ? "127.0.0.1" : HOST}:${PORT}`;
 
@@ -44,6 +48,7 @@ function need(cmd, hint) {
 function setup() {
   console.log("uv", need("uv", "https://docs.astral.sh/uv/getting-started/installation/ 로 설치한다"));
   run("uv", ["sync", "--frozen"]);
+  if (SPEECH) return;
   const web = path.join(ROOT, "web");
   // NODE_ENV=production·omit=dev 인 기계(원격 4080x2)에서도 빌드 도구(tsc·vite)를 받는다
   run("npm", ["ci", "--include=dev", "--no-audit", "--no-fund"], { cwd: web });
@@ -105,13 +110,13 @@ async function stop() {
 
 async function startDetached() {
   fs.mkdirSync(path.join(DATA, "logs"), { recursive: true });
-  const logPath = path.join(DATA, "logs", "server.log");
+  const logPath = path.join(DATA, "logs", SPEECH ? "speech-api.log" : "server.log");
   let pid;
   if (WIN && process.env.SSH_CONNECTION) {
     pid = startViaWmi(logPath);
   } else {
     const log = fs.openSync(logPath, "a");
-    const child = spawn("uv", ["run", "--frozen", "voice-server", "--host", HOST, "--port", PORT], {
+    const child = spawn("uv", ["run", "--frozen", BIN, "--host", HOST, "--port", PORT], {
       cwd: ROOT, detached: true, stdio: ["ignore", log, log], shell: false,
       env: { ...process.env, PYTHONUTF8: "1" }, windowsHide: true,
     });
@@ -133,9 +138,10 @@ async function startDetached() {
 function startViaWmi(logPath) {
   const where = spawnSync("where uv", { shell: true, encoding: "utf8" });
   const uv = (where.stdout || "").split(/\r?\n/).find((l) => l.trim()) || "uv";
-  const keep = ["VOICE_DATA_DIR", "VOICE_ENVS_DIR", "VOICE_TEST_ENGINES", "UV_CACHE_DIR", "UV_PYTHON_INSTALL_DIR", "HF_ENDPOINT", "HF_TOKEN"];
+  const keep = ["VOICE_DATA_DIR", "VOICE_ENVS_DIR", "VOICE_TEST_ENGINES", "UV_CACHE_DIR", "UV_PYTHON_INSTALL_DIR", "HF_ENDPOINT", "HF_TOKEN",
+                "SPEECH_PRELOAD", "SPEECH_CORS_ORIGINS"];
   const sets = keep.filter((k) => process.env[k]).map((k) => `set "${k}=${process.env[k]}"&& `).join("");
-  const line = `cmd.exe /c "${sets}set "PATH=${path.dirname(uv)};%PATH%"&& set PYTHONUTF8=1&& "${uv.trim()}" run --frozen voice-server --host ${HOST} --port ${PORT} >> "${logPath}" 2>&1"`;
+  const line = `cmd.exe /c "${sets}set "PATH=${path.dirname(uv)};%PATH%"&& set PYTHONUTF8=1&& "${uv.trim()}" run --frozen ${BIN} --host ${HOST} --port ${PORT} >> "${logPath}" 2>&1"`;
   const ps = `$r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=$env:VOICE_CMD; CurrentDirectory=$env:VOICE_CWD}; if ($r.ReturnValue -ne 0) { exit 1 }; $r.ProcessId`;
   const r = spawnSync("powershell", ["-NoProfile", "-Command", ps], {
     encoding: "utf8", env: { ...process.env, VOICE_CMD: line, VOICE_CWD: ROOT },
@@ -152,11 +158,11 @@ function startViaWmi(logPath) {
 const cmd = process.argv[2] || "status";
 if (cmd === "setup") setup();
 else if (cmd === "build") build();
-else if (cmd === "start") run("uv", ["run", "--frozen", "voice-server", "--host", HOST, "--port", PORT]);
+else if (cmd === "start") run("uv", ["run", "--frozen", BIN, "--host", HOST, "--port", PORT]);
 else if (cmd === "stop") process.exit((await stop()) ? 0 : 1);
 else if (cmd === "deploy") {
   setup();
-  build();
+  if (!SPEECH) build();
   if (!(await stop())) process.exit(1);
   await startDetached();
 } else if (cmd === "status") {

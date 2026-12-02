@@ -13,6 +13,9 @@ class Adapter:
         self.ctx.progress(stage="모의 모델")
 
     def tts(self, text, ref, lang, params):
+        if float(params.get("delay_s") or 0) > 0:   # 느린 엔진 흉내(스트리밍 중지 시험)
+            import time
+            time.sleep(float(params["delay_s"]))
         sr = 24000
         n = max(1, len("".join(c for c in text if c.isalnum())))
         dur = min(30.0, 0.12 * n + 0.3)

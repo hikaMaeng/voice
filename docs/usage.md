@@ -35,7 +35,10 @@ ZONOS3-Mini 엔진 환경을 설치하려면 Rust 툴체인(cargo)도 있어야 
 | 서버 실행·실제 시험(GPU) | 원격 4080x2(`D:\voice`) | `git pull` → `npm run deploy`(아래) |
 | 시험 브라우저 | 개발 PC | Chrome·Playwright 로 `http://192.168.0.29:8765` |
 
-개발 PC 에서는 서버를 띄우지 않는다. 원격 배포(PowerShell, uv 가 PATH 밖에 있다):
+개발 PC 에서는 voice 웹 서버를 띄우지 않는다. 예외는 음성 합성 API(speech-api)다. 2026-12-02 사용자 지시 「이 서비스는 이 pc에 구현한다」에 따라
+개발 PC 에서 `npm run speech:deploy`(8770)로 띄운다. 사용법은 [speech-api.md](speech-api.md). 같은 데이터 폴더로 두 서버를 함께 띄우지 않는다.
+
+원격 배포(PowerShell, uv 가 PATH 밖에 있다):
 
 ```powershell
 $env:PATH='D:\wanrender\bin;'+$env:PATH; $env:VOICE_HOST='0.0.0.0'; cd D:\voice; git pull; npm run deploy
@@ -47,6 +50,8 @@ SSH 로 배포하면 서버가 세션과 함께 죽지 않게 `scripts/voice.mjs
 ## 다른 PC 로 이식
 
 저장소를 받아 `npm run deploy` 하고, 엔진 환경은 그 PC 에서 웹으로 새로 설치한다(환경 폴더 복사 금지 — uv 실행기가 만든 기계의 Python 경로를 박아 둔다).
+데이터(참조 세트·업로드·생성·전사)는 그 기계의 `data/` 와 `voice.db` 를 받아 `uv run python scripts/import_data.py <받은 폴더>` 로 합친다.
+DB 에 적힌 sha256 으로 파일을 대조하고, 같은 id 는 덮지 않는다(`--dry-run` 으로 먼저 본다).
 SSH 로 띄울 때는 `VOICE_HOST=0.0.0.0` 이면 LAN 에서 열 수 있다. 원격 4080x2 이식 기록은 `tests/reports/` 를 본다.
 
 ## 명령줄 · 에이전트에서 쓰기

@@ -20,6 +20,7 @@ dependencies = [
 
 [project.scripts]
 voice-server = "voice_server.__main__:main"
+speech-api = "voice_server.speech_main:main"
 
 [build-system]
 requires = ["hatchling==1.27.0"]

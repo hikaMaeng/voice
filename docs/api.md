@@ -3,6 +3,8 @@
 기본 주소 `http://127.0.0.1:8765`. 본문은 JSON(업로드만 multipart). 오류는 `{"detail": "사람 말"}` + 4xx.
 긴 일은 전부 **작업(Job)** 으로 돌려준다 — `POST` 가 작업 보기를 돌려주고, 화면은 `GET /api/jobs/{id}` 를 1초마다 본다.
 
+OpenAI 호환 `/v1/audio/speech`·`/v1/audio/voices`·`/v1/models` 도 이 서버에 붙어 있다(단독 서비스 speech-api 와 같은 코드). 계약은 [speech-api.md](speech-api.md).
+
 ## 작업(Job) 보기
 
 ```json

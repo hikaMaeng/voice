@@ -152,3 +152,17 @@
 | `settings-model-root` · `settings-hf-endpoint` · `settings-idle-unload` · `settings-max-resident` · `settings-cpu-threads` · `settings-default-tts` · `settings-default-asr` · `settings-show-test` | 모델·작업자 |
 | `settings-status` · `settings-error` | 저장 결과 |
 | `system-info` · `system-version` · `system-data-dir` | 시스템 정보 |
+
+## 음성 합성 재생기(`/player`, speech-api)
+
+빌드 없는 정적 HTML(`server/voice_server/static/speech_player.html`). 시험: `tests/e2e/speech-player.spec.ts`.
+
+| test id | 요소 |
+|---|---|
+| `voice-select` · `model-select` · `mode-select`(`mse`·`pcm`) · `input-text` · `speed` | 입력 |
+| `play` · `pause` · `resume` · `stop` | 재생 조작(`role=group`, 이름 「재생 조작」) |
+| `audio` | `<audio>`(MediaSource 재생) |
+| `status` | `role=status`. 「첫 소리 … s」「id <요청 id>」를 싣는다 |
+| `voice-name` · `voice-file` · `voice-consent` · `voice-text` · `voice-create` · `voice-status` | 목소리 만들기 |
+
+`body[data-state]` 가 `idle|playing|paused` 로 조작 상태를 알린다. Web Audio 상태는 `window.speechPlayer.ctx` 로 읽는다.

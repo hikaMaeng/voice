@@ -1,0 +1,721 @@
+[
+ {
+  "speech_id": "20261202-220158-08e2b0",
+  "model": "qwen3-tts-1.7b-base",
+  "voice": "본인 나레이션 shorts5 3.5-14.4s",
+  "device": [
+   0
+  ],
+  "format": "mp3",
+  "status": "ok",
+  "pieces": 4,
+  "groups": null,
+  "wait_load_s": 130.09,
+  "first_audio_s": 160.957,
+  "total_s": 198.11,
+  "audio_s": 0.0,
+  "stall_s": null,
+  "parts": [
+   {
+    "i": 0,
+    "dur": 0.295,
+    "sent_at_s": null,
+    "tries": [
+     {
+      "seed": 1636003360,
+      "infer_s": 9.9,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "dur": 4.097,
+    "sent_at_s": null,
+    "tries": [
+     {
+      "seed": 1636003361,
+      "infer_s": 20.79,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "dur": 4.634,
+    "sent_at_s": null,
+    "tries": [
+     {
+      "seed": 1636003362,
+      "infer_s": 22.25,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "dur": 3.482,
+    "sent_at_s": null,
+    "tries": [
+     {
+      "seed": 1636003363,
+      "infer_s": 14.86,
+      "check": "ok"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "speech_id": "20261202-220827-d96979",
+  "model": "qwen3-tts-1.7b-base",
+  "voice": "본인 나레이션 shorts5 3.5-14.4s",
+  "device": [
+   0
+  ],
+  "format": "mp3",
+  "status": "ok",
+  "pieces": 7,
+  "groups": [
+   [
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    5,
+    6
+   ]
+  ],
+  "wait_load_s": 56.35,
+  "first_audio_s": 63.301,
+  "total_s": 104.12,
+  "audio_s": 22.37,
+  "stall_s": 30.39,
+  "parts": [
+   {
+    "i": 0,
+    "dur": 1.026,
+    "sent_at_s": 63.29,
+    "tries": [
+     {
+      "seed": 1792062554,
+      "call_s": 6.77,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "dur": 3.84,
+    "sent_at_s": 86.37,
+    "tries": [
+     {
+      "seed": 1792062555,
+      "call_s": 23.05,
+      "batch": 2,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "dur": 4.745,
+    "sent_at_s": 86.39,
+    "tries": [
+     {
+      "seed": 1792062556,
+      "call_s": 23.05,
+      "batch": 2,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "dur": 2.947,
+    "sent_at_s": 104.04,
+    "tries": [
+     {
+      "seed": 1792062557,
+      "call_s": 17.61,
+      "batch": 4,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 4,
+    "dur": 3.879,
+    "sent_at_s": 104.05,
+    "tries": [
+     {
+      "seed": 1792062558,
+      "call_s": 17.61,
+      "batch": 4,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 5,
+    "dur": 3.023,
+    "sent_at_s": 104.07,
+    "tries": [
+     {
+      "seed": 1792062559,
+      "call_s": 17.61,
+      "batch": 4,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 6,
+    "dur": 2.906,
+    "sent_at_s": 104.09,
+    "tries": [
+     {
+      "seed": 1792062560,
+      "call_s": 17.61,
+      "batch": 4,
+      "check": "ok"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "speech_id": "20261202-221042-087a46",
+  "model": "zonos3-mini",
+  "voice": "본인 나레이션 shorts5 3.5-14.4s",
+  "device": [
+   0
+  ],
+  "format": "mp3",
+  "status": "ok",
+  "pieces": 7,
+  "groups": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ],
+  "wait_load_s": 54.68,
+  "first_audio_s": 226.007,
+  "total_s": 259.92,
+  "audio_s": 27.51,
+  "stall_s": 8.19,
+  "parts": [
+   {
+    "i": 0,
+    "dur": 1.686,
+    "sent_at_s": 226.0,
+    "tries": [
+     {
+      "seed": 550508934,
+      "call_s": 171.26,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "dur": 3.916,
+    "sent_at_s": 231.25,
+    "tries": [
+     {
+      "seed": 550508935,
+      "call_s": 5.22,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "dur": 6.561,
+    "sent_at_s": 238.58,
+    "tries": [
+     {
+      "seed": 550508936,
+      "call_s": 7.3,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "dur": 3.283,
+    "sent_at_s": 243.77,
+    "tries": [
+     {
+      "seed": 550508937,
+      "call_s": 5.17,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 4,
+    "dur": 4.748,
+    "sent_at_s": 250.14,
+    "tries": [
+     {
+      "seed": 550508938,
+      "call_s": 6.35,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 5,
+    "dur": 3.982,
+    "sent_at_s": 255.31,
+    "tries": [
+     {
+      "seed": 550508939,
+      "call_s": 5.14,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 6,
+    "dur": 3.334,
+    "sent_at_s": 259.87,
+    "tries": [
+     {
+      "seed": 550508940,
+      "call_s": 4.55,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "speech_id": "20261202-221503-8cea7d",
+  "model": "zonos3-mini",
+  "voice": "본인 나레이션 shorts5 3.5-14.4s",
+  "device": [
+   0
+  ],
+  "format": "mp3",
+  "status": "ok",
+  "pieces": 7,
+  "groups": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ],
+  "wait_load_s": 0.08,
+  "first_audio_s": 4.896,
+  "total_s": 47.22,
+  "audio_s": 28.76,
+  "stall_s": 15.55,
+  "parts": [
+   {
+    "i": 0,
+    "dur": 1.922,
+    "sent_at_s": 4.89,
+    "tries": [
+     {
+      "seed": 634779766,
+      "call_s": 4.78,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "dur": 4.549,
+    "sent_at_s": 12.17,
+    "tries": [
+     {
+      "seed": 634779767,
+      "call_s": 7.26,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "dur": 6.642,
+    "sent_at_s": 20.82,
+    "tries": [
+     {
+      "seed": 634779768,
+      "call_s": 8.62,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "dur": 4.008,
+    "sent_at_s": 27.43,
+    "tries": [
+     {
+      "seed": 634779769,
+      "call_s": 6.58,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 4,
+    "dur": 4.345,
+    "sent_at_s": 34.33,
+    "tries": [
+     {
+      "seed": 634779770,
+      "call_s": 6.87,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 5,
+    "dur": 3.749,
+    "sent_at_s": 40.85,
+    "tries": [
+     {
+      "seed": 634779771,
+      "call_s": 6.5,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 6,
+    "dur": 3.545,
+    "sent_at_s": 47.16,
+    "tries": [
+     {
+      "seed": 634779772,
+      "call_s": 6.3,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "speech_id": "20261202-221602-b021cc",
+  "model": "omnivoice",
+  "voice": "본인 나레이션 shorts5 3.5-14.4s",
+  "device": [
+   0
+  ],
+  "format": "mp3",
+  "status": "ok",
+  "pieces": 7,
+  "groups": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ],
+  "wait_load_s": 114.47,
+  "first_audio_s": 119.403,
+  "total_s": 132.36,
+  "audio_s": 22.2,
+  "stall_s": 0.17,
+  "parts": [
+   {
+    "i": 0,
+    "dur": 1.675,
+    "sent_at_s": 119.4,
+    "tries": [
+     {
+      "seed": 853427240,
+      "call_s": 4.9,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "dur": 3.425,
+    "sent_at_s": 121.5,
+    "tries": [
+     {
+      "seed": 853427241,
+      "call_s": 2.09,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "dur": 5.049,
+    "sent_at_s": 123.6,
+    "tries": [
+     {
+      "seed": 853427242,
+      "call_s": 2.09,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "dur": 2.735,
+    "sent_at_s": 125.67,
+    "tries": [
+     {
+      "seed": 853427243,
+      "call_s": 2.05,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 4,
+    "dur": 3.626,
+    "sent_at_s": 127.94,
+    "tries": [
+     {
+      "seed": 853427244,
+      "call_s": 2.27,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 5,
+    "dur": 2.884,
+    "sent_at_s": 130.28,
+    "tries": [
+     {
+      "seed": 853427245,
+      "call_s": 2.32,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 6,
+    "dur": 2.805,
+    "sent_at_s": 132.31,
+    "tries": [
+     {
+      "seed": 853427246,
+      "call_s": 2.02,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "speech_id": "20261202-221816-4cb44e",
+  "model": "omnivoice",
+  "voice": "본인 나레이션 shorts5 3.5-14.4s",
+  "device": [
+   0
+  ],
+  "format": "mp3",
+  "status": "ok",
+  "pieces": 7,
+  "groups": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ],
+  "wait_load_s": 0.08,
+  "first_audio_s": 2.342,
+  "total_s": 15.22,
+  "audio_s": 22.16,
+  "stall_s": 0.23,
+  "parts": [
+   {
+    "i": 0,
+    "dur": 1.695,
+    "sent_at_s": 2.34,
+    "tries": [
+     {
+      "seed": 1139477340,
+      "call_s": 2.23,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "dur": 3.425,
+    "sent_at_s": 4.52,
+    "tries": [
+     {
+      "seed": 1139477341,
+      "call_s": 2.17,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "dur": 5.096,
+    "sent_at_s": 6.64,
+    "tries": [
+     {
+      "seed": 1139477342,
+      "call_s": 2.1,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "dur": 2.735,
+    "sent_at_s": 8.77,
+    "tries": [
+     {
+      "seed": 1139477343,
+      "call_s": 2.11,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 4,
+    "dur": 3.551,
+    "sent_at_s": 10.88,
+    "tries": [
+     {
+      "seed": 1139477344,
+      "call_s": 2.1,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 5,
+    "dur": 2.845,
+    "sent_at_s": 12.96,
+    "tries": [
+     {
+      "seed": 1139477345,
+      "call_s": 2.06,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   },
+   {
+    "i": 6,
+    "dur": 2.813,
+    "sent_at_s": 15.17,
+    "tries": [
+     {
+      "seed": 1139477346,
+      "call_s": 2.2,
+      "batch": 1,
+      "check": "ok"
+     }
+    ]
+   }
+  ]
+ }
+]

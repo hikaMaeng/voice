@@ -236,7 +236,8 @@ ENGINES: dict[str, dict] = {
         "kind": "tts", "label": "시험용 TTS(모의)", "env": "server", "adapter": "mock", "test": True,
         "languages": list(LANGS), "batch": True, "deterministic": True, "cpu_ok": True,
         "use": "GPU·가중치 없이 UI·큐·저장·재현을 시험한다(사인파).", "caveat": "실제 음성이 아니다.",
-        "params": [P("pitch_hz", "음높이(Hz)", "float", 220.0, "", "basic", min=80, max=800, step=1)],
+        "params": [P("pitch_hz", "음높이(Hz)", "float", 220.0, "", "basic", min=80, max=800, step=1),
+                   P("delay_s", "문단마다 지연(초)", "float", 0.0, "생성이 느린 엔진 흉내(스트리밍 중지 시험)", min=0, max=5, step=0.05)],
     },
     "mock_asr": {
         "kind": "asr", "label": "시험용 ASR(모의)", "env": "server", "adapter": "mock", "test": True,

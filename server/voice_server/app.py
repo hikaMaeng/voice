@@ -17,9 +17,11 @@ from . import tasks as T
 from .catalog import ENGINES, LANGS, MODELS, visible
 from .config import DATA, WEB_DIST, settings
 from .db import store
+from .speech import router as speech_router
 from .subtitles import render
 
 app = FastAPI(title="voice", version=T.SERVICE["version"])
+app.include_router(speech_router)   # OpenAI 호환 /v1 — 단독 서비스(speech-api)와 같은 코드
 
 
 def _404(what="없다"):

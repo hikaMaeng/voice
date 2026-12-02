@@ -12,3 +12,4 @@ node_modules/
 /tests/e2e/.artifacts/
 .voice-server.pid
 *.log
+.speech-api.pid
