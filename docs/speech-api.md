@@ -138,6 +138,8 @@ OpenAI SDK도 `base_url`만 바꾸면 쓸 수 있다(`client.audio.speech.with_s
 | `zonos3-mini`(상주) | 0.08 s | 4.896 s | 28.76 s | 15.55 s | 0.982 |
 | `omnivoice`(상주) | 0.08 s | 2.342 s | 22.16 s | 0.23 s | 0.909~0.929 |
 
+기본 엔진은 Qwen으로 둔다(2026-12-02 사용자 결정 「Qwen 유지」). 끊김 없는 재생이 필요한 요청은 `model: "omnivoice"`를 준다.
+
 끊김 없이 들리는 것은 OmniVoice뿐이었다. Qwen은 묶음 4개 호출이 12.8 s 분량에 17.61 s를 썼다. 실시간보다 느리다.
 ZONOS3는 실은 뒤 첫 생성에 커널 준비로 171 s가 더 걸렸다(그 실행의 첫 문장 `call_s` 171.26).
 
