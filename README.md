@@ -89,7 +89,7 @@ npm run deploy
 | `npm run stop` · `npm run status` | 서버와 대시보드 컨테이너 종료 / 상태 |
 | `npm start` | 서버를 앞에서 실행(Ctrl+C로 끝남). 웹은 미리 빌드돼 있어야 한다 |
 | `npm run speech:deploy` | 음성 합성 API만 단독으로 8770에 띄운다(웹 화면 없음) |
-| `npm run test:unit` · `npm run test:e2e` | 단위 시험(모의 엔진) / 배포된 서버를 대상으로 한 Playwright 시험 |
+| `npm run test:unit` | 단위 시험(모의 엔진). 브라우저 검증은 크롬 익스텐션으로 한다(아래 「시험」) |
 
 | 환경 변수 | 기본값 | 뜻 |
 |---|---|---|
@@ -174,7 +174,7 @@ curl -N http://127.0.0.1:8780/v1/audio/speech \
 |---|---|---|
 | 단위·통합(모의 엔진) | `npm run test:unit` | pytest 출력 |
 | 엔진 실측(GPU) | `uv run python tests/integration/engine_matrix.py …` | `tests/reports/engine-matrix/` |
-| 브라우저(헤드리스) | `VOICE_E2E_BASE=<주소> npm run test:e2e` | `tests/reports/<이름>/` |
+| 브라우저 | 크롬 익스텐션(Claude in Chrome)으로 `http://127.0.0.1:8780` 을 직접 조작 | `tests/reports/<이름>/` |
 
 계획서는 `tests/plans/`에, 실행 보고는 `tests/reports/`에 둔다. 화면의 시험용 선택자 계약은 [docs/ui-contract.md](docs/ui-contract.md)에 있다.
 
